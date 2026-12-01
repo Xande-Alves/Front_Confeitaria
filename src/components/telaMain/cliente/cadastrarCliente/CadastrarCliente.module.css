@@ -1,0 +1,8 @@
+.cadastrarCli {
+    display: flex;
+}
+
+.formCli {
+    width: 80.2%;
+    border: solid 1px green;
+}

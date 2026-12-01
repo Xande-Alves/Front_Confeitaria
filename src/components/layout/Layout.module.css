@@ -1,0 +1,16 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.barraLateral {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Impede que a barra lateral seja esmagada pelo conteúdo da direita */
+}
+
+.conteudoPrincipal {
+  flex: 1; /* Faz a main ocupar 100% do espaço restante à direita */
+  padding: 20px;
+}

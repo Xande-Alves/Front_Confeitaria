@@ -1,0 +1,8 @@
+.subMenu {
+    border: 1px black solid;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+}

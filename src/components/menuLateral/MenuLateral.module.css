@@ -1,0 +1,8 @@
+.menu {
+    display: flex;
+    flex-direction: column;
+}
+
+.menuLateral {
+    border: 1px red solid;
+}

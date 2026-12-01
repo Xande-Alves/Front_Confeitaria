@@ -1,0 +1,8 @@
+.header {
+    display: flex;
+    border: 1px blue solid;
+}
+
+.imagem {
+    width: 200px;
+}
