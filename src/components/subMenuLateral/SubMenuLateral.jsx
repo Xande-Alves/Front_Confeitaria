@@ -21,19 +21,19 @@ export default function SubMenuLateral({tipo}) {
 
       {tipo === "funcionario" && (
         <div className={s.menu}>
-          <button href="#cadastrar-funcionario">Cadastrar funcionario</button>
-          <button href="#consultar-funcionario">Consultar funcionario</button>
-          <button href="#atualizar-funcionario">Atualizar funcionario</button>
-          <button href="#deletar-funcionario">Deletar funcionario</button>
+          <button onClick={() => navigate("/cadastrarFuncionario")}>Cadastrar funcionario</button>
+          <button onClick={() => navigate("/consultarFuncionario")}>Consultar funcionario</button>
+          <button onClick={() => navigate("/atualizarFuncionario")}>Atualizar funcionario</button>
+          <button onClick={() => navigate("/deletarFuncionario")}>Deletar funcionario</button>
         </div>
       )}
 
       {tipo === "produto" && (
         <div className={s.menu}>
-          <button href="#cadastrar-produto">Cadastrar produto</button>
-          <button href="#consultar-produto">Consultar produto</button>
-          <button href="#atualizar-produto">Atualizar produto</button>
-          <button href="#deletar-produto">Deletar produto</button>
+          <button onClick={() => navigate("/cadastrarProduto")}>Cadastrar produto</button>
+          <button onClick={() => navigate("/consultarProduto")}>Consultar produto</button>
+          <button onClick={() => navigate("/atualizarProduto")}>Atualizar produto</button>
+          <button onClick={() => navigate("/deletarProduto")}>Deletar produto</button>
         </div>
       )}
 
