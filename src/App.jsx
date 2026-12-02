@@ -7,6 +7,9 @@ import Login from "./components/telaMain/login/Login";
 import CadastrarCliente from "./components/telaMain/cliente/cadastrarCliente/CadastrarCliente";
 import Inicio from "./components/telaMain/inicio/Inicio";
 import Layout from "./components/layout/Layout";
+import AtualizarCliente from "./components/telaMain/cliente/atualizarCliente/AtualizarCliente";
+import ConsultarClientes from "./components/telaMain/cliente/consultarCliente/ConsultarCliente";
+import DeletarCliente from "./components/telaMain/cliente/deletarCliente/DeletarCliente";
 
 export default function App() {
   return (
@@ -28,6 +31,9 @@ export default function App() {
             <Route path="/" element={<Inicio />} />
             <Route path="/inicio" element={<Inicio />} />
             <Route path="/cadastrarCliente" element={<CadastrarCliente />} />
+            <Route path="/atualizarCliente" element={<AtualizarCliente />} />
+            <Route path="/consultarCliente" element={<ConsultarClientes />} />
+            <Route path="/deletarCliente" element={<DeletarCliente />} />
           </Route>
 
           {/* Qualquer rota desconhecida volta para o login */}

@@ -13,9 +13,9 @@ export default function SubMenuLateral({tipo}) {
       {tipo === "cliente" && (
         <div className={s.menu}>
           <button onClick={() => navigate("/cadastrarCliente")}>Cadastrar cliente</button>
-          <button href="#consultar-cliente">Consultar cliente</button>
-          <button href="#atualizar-cliente">Atualizar cliente</button>
-          <button href="#deletar-cliente">Deletar cliente</button>
+          <button onClick={() => navigate("/consultarCliente")}>Consultar cliente</button>
+          <button onClick={() => navigate("/atualizarCliente")}>Atualizar cliente</button>
+          <button onClick={() => navigate("/deletarCliente")}>Deletar cliente</button>
         </div>
       )}
 
