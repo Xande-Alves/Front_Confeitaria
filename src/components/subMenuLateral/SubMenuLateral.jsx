@@ -39,28 +39,28 @@ export default function SubMenuLateral({tipo}) {
 
       {tipo === "pedido" && (
         <div className={s.menu}>
-          <button href="#cadastrar-pedido">Cadastrar pedido</button>
-          <button href="#consultar-pedido">Consultar pedido</button>
-          <button href="#atualizar-pedido">Atualizar pedido</button>
-          <button href="#deletar-pedido">Deletar pedido</button>
+          <button onClick={() => navigate("/cadastrarPedido")}>Cadastrar pedido</button>
+          <button onClick={() => navigate("/consultarPedido")}>Consultar pedido</button>
+          <button onClick={() => navigate("/atualizarPedido")}>Atualizar pedido</button>
+          <button onClick={() => navigate("/deletarPedido")}>Deletar pedido</button>
         </div>
       )}
 
       {tipo === "itemPedido" && (
         <div className={s.menu}>
-          <button href="#cadastrar-itemPedido">Cadastrar Item pedido</button>
-          <button href="#consultar-itemPedido">Consultar Item pedido</button>
-          <button href="#atualizar-itemPedido">Atualizar Item pedido</button>
-          <button href="#deletar-itemPedido">Deletar Item pedido</button>
+          <button onClick={() => navigate("/cadastrarItemPedido")}>Cadastrar Item pedido</button>
+          <button onClick={() => navigate("/consultarItemPedido")}>Consultar Item pedido</button>
+          <button onClick={() => navigate("/atualizarItemPedido")}>Atualizar Item pedido</button>
+          <button onClick={() => navigate("/deletarItemPedido")}>Deletar Item pedido</button>
         </div>
       )}
 
       {tipo === "pagamento" && (
         <div className={s.menu}>
-          <button href="#cadastrar-pagamento">Cadastrar pagamento</button>
-          <button href="#consultar-pagamento">Consultar pagamento</button>
-          <button href="#atualizar-pagamento">Atualizar pagamento</button>
-          <button href="#deletar-pagamento">Deletar pagamento</button>
+          <button onClick={() => navigate("/cadastrarPagamento")}>Cadastrar pagamento</button>
+          <button onClick={() => navigate("/consultarPagamento")}>Consultar pagamento</button>
+          <button onClick={() => navigate("/atualizarPagamento")}>Atualizar pagamento</button>
+          <button onClick={() => navigate("/deletarPagamento")}>Deletar pagamento</button>
         </div>
       )}
       

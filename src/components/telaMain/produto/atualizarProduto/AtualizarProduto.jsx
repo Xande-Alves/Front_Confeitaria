@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAuth } from "../../../../contextos/autenticacao/ContextoAutenticacao";
 
 const NOMES_TIPO = {
   GENERICO: "Produto Genérico",
@@ -11,6 +12,7 @@ const NOMES_TIPO = {
 };
 
 export default function AtualizarProduto() {
+  const { funcionario } = useAuth();
   const [termoBusca, setTermoBusca] = useState("");
   const [produtos, setProdutos] = useState([]);
   const [produtoSelecionado, setProdutoSelecionado] = useState(null);
@@ -60,6 +62,7 @@ export default function AtualizarProduto() {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
+          "X-Funcionario-Id": String(funcionario?.idFuncionario ?? ""),
         },
         body: JSON.stringify(produtoSelecionado),
       });

@@ -1,30 +1,32 @@
 import { createContext, useContext, useState } from "react";
 
-const AuthContext = createContext();
+const ContextoAutenticacao = createContext();
 
 export function AuthProvider({ children }) {
-    // Lê o valor salvo ao iniciar para manter o login mesmo se atualizar a página
-    const [logado, setLogado] = useState(() => {
-        return sessionStorage.getItem("logado") === "true";
-    });
+  const [funcionario, setFuncionario] = useState(() => {
+    const salvo = sessionStorage.getItem("funcionarioLogado");
+    return salvo ? JSON.parse(salvo) : null;
+  });
 
-    const entrar = () => {
-        setLogado(true);
-        sessionStorage.setItem("logado", "true");
-    };
+  const entrar = (dadosFuncionario) => {
+    setFuncionario(dadosFuncionario);
+    sessionStorage.setItem("funcionarioLogado", JSON.stringify(dadosFuncionario));
+  };
 
-    const sair = () => {
-        setLogado(false);
-        sessionStorage.removeItem("logado");
-    };
+  const sair = () => {
+    setFuncionario(null);
+    sessionStorage.removeItem("funcionarioLogado");
+  };
 
-    return (
-        <AuthContext.Provider value={{ logado, entrar, sair }}>
-            {children}
-        </AuthContext.Provider>
-    );
+  const logado = Boolean(funcionario);
+
+  return (
+    <ContextoAutenticacao.Provider value={{ logado, funcionario, entrar, sair }}>
+      {children}
+    </ContextoAutenticacao.Provider>
+  );
 }
 
 export function useAuth() {
-    return useContext(AuthContext);
+  return useContext(ContextoAutenticacao);
 }

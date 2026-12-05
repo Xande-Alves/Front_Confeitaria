@@ -18,6 +18,18 @@ import CadastrarProduto from "./components/telaMain/produto/cadastrarProduto/Cad
 import ConsultarProdutos from "./components/telaMain/produto/consultarProduto/ConsultarProduto";
 import AtualizarProduto from "./components/telaMain/produto/atualizarProduto/AtualizarProduto";
 import DeletarProduto from "./components/telaMain/produto/deletarProduto/DeletarProduto";
+import CadastrarItemPedido from "./components/telaMain/itemPedido/cadastrarItemPedido/CadastrarItemPedido";
+import AtualizarItemPedido from "./components/telaMain/itemPedido/atualizarItemPedido/AtualizarItemPedido";
+import ConsultarItensPedido from "./components/telaMain/itemPedido/consultarItemPedido/ConsultarItemPedido";
+import DeletarItemPedido from "./components/telaMain/itemPedido/deletarItemPedido/DeletarItemPedido";
+import CadastrarPagamento from "./components/telaMain/pagamento/cadastrarPagamento/CadastrarPagamento";
+import AtualizarPagamento from "./components/telaMain/pagamento/atualizarPagamento/AtualizarPagamento";
+import ConsultarPagamentos from "./components/telaMain/pagamento/consultarPagamento/ConsultarPagamento";
+import DeletarPagamento from "./components/telaMain/pagamento/deletarPagamento/DeletarPagamento";
+import CadastrarPedido from "./components/telaMain/pedido/cadastrarPedido/CadastrarPedido";
+import AtualizarPedido from "./components/telaMain/pedido/atualizarPedido/AtualizarPedido";
+import ConsultarPedidos from "./components/telaMain/pedido/consultarPedido/ConsultarPedido";
+import DeletarPedido from "./components/telaMain/pedido/deletarPedido/DeletarPedido";
 
 export default function App() {
   return (
@@ -50,6 +62,18 @@ export default function App() {
             <Route path="/atualizarProduto" element={<AtualizarProduto />} />
             <Route path="/consultarProduto" element={<ConsultarProdutos />} />
             <Route path="/deletarProduto" element={<DeletarProduto />} />
+            <Route path="/cadastrarItemPedido" element={<CadastrarItemPedido />} />
+            <Route path="/atualizarItemPedido" element={<AtualizarItemPedido />} />
+            <Route path="/consultarItemPedido" element={<ConsultarItensPedido />} />
+            <Route path="/deletarItemPedido" element={<DeletarItemPedido />} />
+            <Route path="/cadastrarPagamento" element={<CadastrarPagamento />} />
+            <Route path="/atualizarPagamento" element={<AtualizarPagamento />} />
+            <Route path="/consultarPagamento" element={<ConsultarPagamentos />} />
+            <Route path="/deletarPagamento" element={<DeletarPagamento />} />
+            <Route path="/cadastrarPedido" element={<CadastrarPedido />} />
+            <Route path="/atualizarPedido" element={<AtualizarPedido />} />
+            <Route path="/consultarPedido" element={<ConsultarPedidos />} />
+            <Route path="/deletarPedido" element={<DeletarPedido />} />
           </Route>
 
           {/* Qualquer rota desconhecida volta para o login */}
