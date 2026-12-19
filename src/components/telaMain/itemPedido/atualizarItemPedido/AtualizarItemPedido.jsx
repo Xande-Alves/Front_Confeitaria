@@ -51,7 +51,6 @@ export default function AtualizarItemPedido() {
           idPedido: parseInt(itemSelecionado.idPedido, 10),
           idProduto: parseInt(itemSelecionado.idProduto, 10),
           quantidade: parseInt(itemSelecionado.quantidade, 10),
-          valorParcial: parseFloat(itemSelecionado.valorParcial),
           observacoes: itemSelecionado.observacoes,
         }),
       });
@@ -161,20 +160,6 @@ export default function AtualizarItemPedido() {
             value={itemSelecionado.quantidade}
             onChange={(e) =>
               setItemSelecionado({ ...itemSelecionado, quantidade: e.target.value })
-            }
-            required
-          />
-          <br />
-
-          <label htmlFor="editValorParcial">Valor Parcial (R$): </label>
-          <input
-            id="editValorParcial"
-            type="number"
-            step="0.01"
-            min="0"
-            value={itemSelecionado.valorParcial}
-            onChange={(e) =>
-              setItemSelecionado({ ...itemSelecionado, valorParcial: e.target.value })
             }
             required
           />

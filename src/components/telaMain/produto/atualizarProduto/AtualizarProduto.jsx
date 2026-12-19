@@ -160,18 +160,6 @@ export default function AtualizarProduto() {
           />
           <br />
 
-          <label htmlFor="editPrecoFinal">Preço Final (R$): </label>
-          <input
-            id="editPrecoFinal"
-            type="number"
-            step="0.01"
-            min="0"
-            value={produtoSelecionado.precoFinal}
-            onChange={(e) => atualizarCampo("precoFinal", parseFloat(e.target.value))}
-            required
-          />
-          <br />
-
           {/* === BEM_CASADO === */}
           {produtoSelecionado.tipoProduto === "BEM_CASADO" && (
             <>

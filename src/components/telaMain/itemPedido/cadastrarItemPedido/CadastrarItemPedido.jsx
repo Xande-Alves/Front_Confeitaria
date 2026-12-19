@@ -4,7 +4,6 @@ export default function CadastrarItemPedido() {
   const [idPedido, setIdPedido] = useState("");
   const [idProduto, setIdProduto] = useState("");
   const [quantidade, setQuantidade] = useState("1");
-  const [valorParcial, setValorParcial] = useState("");
   const [observacoes, setObservacoes] = useState("");
   const [produtos, setProdutos] = useState([]);
   const [mensagem, setMensagem] = useState("");
@@ -17,15 +16,6 @@ export default function CadastrarItemPedido() {
       .catch(() => {});
   }, []);
 
-  const recalcularValorParcial = (novoIdProduto, novaQtd) => {
-    const prod = produtos.find((p) => p.idProduto === parseInt(novoIdProduto, 10));
-    const qtdNum = parseInt(novaQtd, 10);
-    if (prod && !isNaN(qtdNum) && qtdNum > 0) {
-      const precoBase = prod.precoUnidade ?? prod.precoFinal ?? 0;
-      setValorParcial((precoBase * qtdNum).toFixed(2));
-    }
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMensagem("");
@@ -34,7 +24,6 @@ export default function CadastrarItemPedido() {
       idPedido: parseInt(idPedido, 10),
       idProduto: parseInt(idProduto, 10),
       quantidade: parseInt(quantidade, 10),
-      valorParcial: parseFloat(valorParcial),
       observacoes,
     };
 
@@ -51,7 +40,6 @@ export default function CadastrarItemPedido() {
         setMensagem("Item adicionado ao pedido com sucesso!");
         setIdProduto("");
         setQuantidade("1");
-        setValorParcial("");
         setObservacoes("");
       } else {
         setMensagem("Erro ao cadastrar item do pedido. Verifique se o ID do Pedido e do Produto existem.");
@@ -85,7 +73,6 @@ export default function CadastrarItemPedido() {
             value={idProduto}
             onChange={(e) => {
               setIdProduto(e.target.value);
-              recalcularValorParcial(e.target.value, quantidade);
             }}
             required
           >
@@ -117,20 +104,7 @@ export default function CadastrarItemPedido() {
           value={quantidade}
           onChange={(e) => {
             setQuantidade(e.target.value);
-            recalcularValorParcial(idProduto, e.target.value);
           }}
-          required
-        />
-        <br />
-
-        <label htmlFor="valorParcial">Valor Parcial (R$): </label>
-        <input
-          id="valorParcial"
-          type="number"
-          step="0.01"
-          min="0"
-          value={valorParcial}
-          onChange={(e) => setValorParcial(e.target.value)}
           required
         />
         <br />

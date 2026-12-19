@@ -6,7 +6,6 @@ export default function CadastrarProduto() {
   // Atributos comuns (Produto)
   const [nome, setNome] = useState("");
   const [descricao, setDescricao] = useState("");
-  const [precoFinal, setPrecoFinal] = useState("");
 
   // Atributo compartilhado entre BemCasado, BoloBombom, BomBom, Brigadeiro e PirulitoChocolate
   const [precoUnidade, setPrecoUnidade] = useState("");
@@ -34,7 +33,6 @@ export default function CadastrarProduto() {
   const limparCampos = () => {
     setNome("");
     setDescricao("");
-    setPrecoFinal("");
     setPrecoUnidade("");
     setDiametro("");
     setPeso("");
@@ -54,7 +52,6 @@ export default function CadastrarProduto() {
       tipoProduto,
       nome,
       descricao,
-      precoFinal: parseFloat(precoFinal),
     };
 
     switch (tipoProduto) {
@@ -182,18 +179,6 @@ export default function CadastrarProduto() {
           type="text"
           value={descricao}
           onChange={(e) => setDescricao(e.target.value)}
-          required
-        />
-        <br />
-
-        <label htmlFor="precoFinal">Preço Final (R$): </label>
-        <input
-          id="precoFinal"
-          type="number"
-          step="0.01"
-          min="0"
-          value={precoFinal}
-          onChange={(e) => setPrecoFinal(e.target.value)}
           required
         />
         <br />

@@ -4,17 +4,20 @@ export default function ConsultarPedidos() {
   const [tipoConsulta, setTipoConsulta] = useState("todos"); // "id" | "cliente" | "status" | "todos"
   const [valorBusca, setValorBusca] = useState("");
   const [pedidos, setPedidos] = useState([]);
+  const [pedidoSelecionado, setPedidoSelecionado] = useState(null);
   const [mensagem, setMensagem] = useState("");
 
   const handleTrocarTipo = (novoTipo) => {
     setTipoConsulta(novoTipo);
     setValorBusca(novoTipo === "status" ? "PENDENTE" : "");
+    setPedidoSelecionado(null);
     setMensagem("");
   };
 
   const handleConsultar = async (e) => {
     e.preventDefault();
     setMensagem("");
+    setPedidoSelecionado(null);
 
     let url = "http://localhost:8080/api/pedidos";
     if (tipoConsulta === "id") {
@@ -30,9 +33,14 @@ export default function ConsultarPedidos() {
 
       if (response.ok) {
         const lista = await response.json();
-        setPedidos(lista);
-        if (lista.length === 0) {
+        const listaValida = Array.isArray(lista) ? lista.filter(Boolean) : [];
+        setPedidos(listaValida);
+
+        if (listaValida.length === 0) {
           setMensagem("Nenhum pedido encontrado.");
+        } else if (tipoConsulta === "id") {
+          // Se buscou por ID, já seleciona automaticamente para exibir itens e pagamentos
+          setPedidoSelecionado(listaValida[0]);
         }
       } else {
         setPedidos([]);
@@ -43,6 +51,13 @@ export default function ConsultarPedidos() {
       setMensagem("Falha de conexão com o servidor.");
     }
   };
+
+  const handleSelecionarPedido = (ped) => {
+    setPedidoSelecionado(ped);
+  };
+
+  const itens = pedidoSelecionado?.itensPedido ?? [];
+  const pagamentos = pedidoSelecionado?.pagamentos ?? [];
 
   return (
     <div>
@@ -157,7 +172,17 @@ export default function ConsultarPedidos() {
           </thead>
           <tbody>
             {pedidos.map((ped, index) => (
-              <tr key={ped.idPedido ?? index}>
+              <tr
+                key={ped.idPedido ?? index}
+                onClick={() => handleSelecionarPedido(ped)}
+                style={{
+                  cursor: "pointer",
+                  backgroundColor:
+                    pedidoSelecionado?.idPedido === ped.idPedido
+                      ? "#e0f2fe"
+                      : "transparent",
+                }}
+              >
                 <td>{ped.idPedido}</td>
                 <td>{ped.idCliente}</td>
                 <td>{ped.idFuncionario}</td>
@@ -175,6 +200,81 @@ export default function ConsultarPedidos() {
             ))}
           </tbody>
         </table>
+      )}
+
+      {/* === DETALHES DO PEDIDO SELECIONADO (ITENS E PAGAMENTOS) === */}
+      {pedidoSelecionado && (
+        <div style={{ marginTop: "24px" }}>
+          <h2>Detalhes do Pedido #{pedidoSelecionado.idPedido}</h2>
+
+          <h3>Itens do Pedido</h3>
+          {itens.length > 0 ? (
+            <table
+              border="1"
+              style={{
+                marginTop: "8px",
+                borderCollapse: "collapse",
+                width: "100%",
+              }}
+            >
+              <thead>
+                <tr>
+                  <th>ID Item</th>
+                  <th>ID Produto</th>
+                  <th>Quantidade</th>
+                  <th>Valor Parcial</th>
+                  <th>Observações</th>
+                </tr>
+              </thead>
+              <tbody>
+                {itens.map((item, idx) => (
+                  <tr key={item.idItem ?? idx}>
+                    <td>{item.idItem}</td>
+                    <td>{item.idProduto}</td>
+                    <td>{item.quantidade}</td>
+                    <td>R$ {item.valorParcial}</td>
+                    <td>{item.observacoes || "-"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p>Nenhum item registrado neste pedido.</p>
+          )}
+
+          <h3 style={{ marginTop: "16px" }}>Pagamentos</h3>
+          {pagamentos.length > 0 ? (
+            <table
+              border="1"
+              style={{
+                marginTop: "8px",
+                borderCollapse: "collapse",
+                width: "100%",
+              }}
+            >
+              <thead>
+                <tr>
+                  <th>ID Pagamento</th>
+                  <th>Valor Pago</th>
+                  <th>Data Pagamento</th>
+                  <th>Comprovante</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pagamentos.map((pag, idx) => (
+                  <tr key={pag.idPagamento ?? idx}>
+                    <td>{pag.idPagamento}</td>
+                    <td>R$ {pag.valorPago}</td>
+                    <td>{pag.dataPagamento}</td>
+                    <td>{pag.comprovante || "-"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p>Nenhum pagamento registrado neste pedido.</p>
+          )}
+        </div>
       )}
 
       {mensagem && <p>{mensagem}</p>}
